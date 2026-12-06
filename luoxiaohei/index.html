@@ -5,13 +5,13 @@
 <meta name="robots" content="noindex,nofollow,noarchive">
 <link rel="icon" href="data:,">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f4ee">
-<title>测测你是罗小黑战记里的谁 · n重奏</title>
+<meta name="theme-color" content="#f1f4fb">
+<title>测测你是罗小黑战记里的谁 · 蛙一新</title>
 <style>
 :root{
-  --bg:#f7f4ee; --paper:#fffdf9; --ink:#3d3a34; --sub:#817b70;
-  --line:#e8e1d4; --accent:#5f9c7a; --accent-soft:#e8f1ea;
-  --mint:#a8c9ae; --clay:#d9a878; --shadow:0 8px 30px rgba(90,76,52,.08);
+  --bg:#f1f4fb; --paper:#fcfdff; --ink:#29354a; --sub:#6b7890;
+  --line:#dce3ef; --accent:#6467ad; --accent-soft:#ececfa;
+  --mint:#a8bbdf; --clay:#b6a3d6; --shadow:0 8px 30px rgba(71,83,131,.09);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -164,14 +164,23 @@ body::before{
   .q-title{font-size:21px}
   .opt{font-size:15px;padding:16px 18px}
 }
+
+/* 蛙一新：雾蓝与浅紫 */
+body::before{background:radial-gradient(ellipse at 12% 8%,#dce8fa,transparent 42%),radial-gradient(ellipse at 90% 28%,#eee1f8,transparent 40%),radial-gradient(ellipse at 25% 90%,#e1e7fb,transparent 42%)}
+.watermark{color:#8a93b0;font-size:12px;letter-spacing:.45em}.cover .badge{font-size:13px;background:#e7eafa;color:#535b94}.cover h1 em{color:#5b62a4}
+.cover .illust{border-radius:32px;background:linear-gradient(140deg,#e3e9fa,#eee4f8);box-shadow:0 12px 32px #6373a619}.cover .illust .eye{background:#b7c9ff;box-shadow:0 0 8px #b7c9ff80}
+.btn{border-radius:12px;background:linear-gradient(110deg,#586dac,#7966ad);box-shadow:0 6px 18px #5966a730}.btn.ghost{background:transparent;box-shadow:none}
+.progress{background:#dfe5f1}.opt{border-radius:12px;background:#fcfdff;border-color:#dce3ef;box-shadow:0 3px 12px #53659605}.opt.picked{border-color:#747ac0;background:#eeeffc}.opt .dot{border-color:#b3bfd3}
+.q-tag{font-size:12px;letter-spacing:.08em}.axes{background:#ffffffbf;border-color:#dce3ef}.axis .bar{background:#e5e8f2}.other{border-color:#ced7e8;background:#ffffffa6}.toast{background:#34415d}
+@media(hover:hover) and (pointer:fine){.opt:hover{background:#f1f3fd;border-color:#a5b4df}.btn.ghost:hover{background:#e9edf8}}
 </style>
 </head>
 <body>
-<div class="watermark top">n 重 奏</div>
+<div class="watermark top">蛙 一 新</div>
 <main id="app">
   <section class="screen on" id="cover">
     <div class="cover">
-      <span class="badge">n重奏 · 人格测试</span>
+      <span class="badge">蛙一新 · 人格测试</span>
       <div class="illust" aria-hidden="true">
         <div class="tail"></div><div class="ear l"></div><div class="ear r"></div>
         <div class="cat"></div><div class="eye l"></div><div class="eye r"></div>
@@ -200,7 +209,7 @@ body::before{
     <div class="result" id="resultBody"></div>
   </section>
 </main>
-<div class="watermark bottom">n 重 奏</div>
+<div class="watermark bottom">蛙 一 新</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -407,7 +416,7 @@ function buildCopy(){
     "【藏在底下的一面】"+r.shadow+"\n\n"+
     "【现实里的你】"+r.real+"\n\n"+
     "【关系模式 & 建议】"+r.bond+"\n\n"+
-    r.labels.join(" ")+"\n\n—— 来自 n重奏 · 罗小黑战记人格测试";
+    r.labels.join(" ")+"\n\n—— 来自 蛙一新 · 罗小黑战记人格测试";
 }
 function toast(msg){
   const t=$("toast"); t.textContent=msg; t.classList.add("show");
