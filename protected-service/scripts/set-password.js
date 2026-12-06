@@ -1,0 +1,14 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { randomBytes, scryptSync } from 'node:crypto';
+const root=new URL('../',import.meta.url),slug=process.argv[2];
+if(!slug||!/^[a-z0-9](?:[a-z0-9-]{0,46}[a-z0-9])?$/.test(slug))throw Error('Use: node scripts/set-password.js <quiz-slug>');
+const catalog=JSON.parse((await readFile(new URL('cloud-functions/_lib/catalog.generated.js',root),'utf8')).split('export default ')[1].slice(0,-2));
+if(!Object.hasOwn(catalog,slug))throw Error('Quiz not found. Add its private HTML and build first.');
+const path=new URL('.env.local',root),raw=await readFile(path,'utf8');
+const line=raw.match(/^QUIZ_PASSWORDS_JSON='([^\r\n]*)'$/m);if(!line)throw Error('Invalid local environment file; refusing to overwrite.');
+const hashes=JSON.parse(line[1]),password=randomBytes(9).toString('base64url'),salt=randomBytes(16).toString('hex');
+hashes[slug]='scrypt$'+salt+'$'+scryptSync(password,salt,64).toString('hex');
+const merchant=new URL('merchant-private.txt',root),old=await readFile(merchant,'utf8');
+await writeFile(merchant,old+`\n最新密码记录 ${new Date().toISOString()}\n${catalog[slug].title}\n链接路径：/t/${slug}/\n共用访问密码：${password}\n`,{mode:0o600});
+await writeFile(path,raw.replace(line[0],()=>`QUIZ_PASSWORDS_JSON='${JSON.stringify(hashes)}'`),{mode:0o600});
+console.log('Password updated in local merchant file and server environment. Restart local service or update server-only platform variables.');

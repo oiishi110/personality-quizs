@@ -1,0 +1,1 @@
+No quiz HTML or secrets belong in this directory. The build creates dist/index.html as a neutral landing page.

@@ -1,0 +1,9 @@
+.env*
+!.env.example
+content/*
+!content/.gitkeep
+cloud-functions/_lib/catalog.generated.js
+merchant-private.txt
+dist/
+node_modules/
+*.zip
