@@ -60,6 +60,11 @@ document.getElementById('gate').addEventListener('submit',async event=>{
   msg.textContent=err.name==='OperationError'?'密码不正确，请重新输入。':'解锁失败，请换用完整浏览器重试。';
   btn.disabled=false;btn.textContent='解锁并开始测试';pass.value='';pass.focus();return;
  }
+ // Remove public scoring explanations and the per-question score table from the unlocked page.
+ html=html.replace(/<details><summary>分数怎么算？<\/summary>[\s\S]*?<\/details>\s*/,'')
+          .replace(/<details><summary>逐题查看配分（含剧透）<\/summary>[\s\S]*?<\/details>\s*/,'')
+          .replace(/\x60\);matrix\(at\)/,'\x60);')
+          .replace(/function matrix\(i\)\{[\s\S]*?\n\}\n(?=let priorMode)/,'');
  pass.value='';document.open();document.write(html);document.close();
 });
 </script>
